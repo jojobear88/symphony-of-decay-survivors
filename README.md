@@ -2,6 +2,8 @@
 
 Trò chơi sinh tồn kiểu This War of Mine, dựa trên cốt truyện *Symphony of Decay*. Toàn bộ diễn ra trong 60 ngày bị nhốt trong trường. React 19, TypeScript, Vite, canvas 2D. Không cần máy chủ, tự lưu trong trình duyệt.
 
+Chơi ngay: https://buiquangduy.itch.io/symphony-of-decay-survivors
+
 Visual novel gốc: https://buiquangduy.itch.io/symphony-of-decay (mã nguồn: https://github.com/jojobear88/symphony-of-decay)
 
 ```
@@ -16,4 +18,5 @@ npm run assets     # tạo lại public/ từ ảnh và âm thanh của game g�
 - `src/game/` luật chơi, không đụng tới giao diện. `data.ts` là các con số, `maps.ts` là bản đồ, `events/` là cốt truyện, `endings.ts` là kết cục.
 - `src/render/` vẽ thế giới bằng canvas. `src/ui/` giao diện React. `src/store.ts` nối hai phần.
 - `npm run assets` cần thư mục `game/` của repo visual novel gốc nằm ngay cạnh thư mục này (`../game`). Chạy và build trò chơi thì không cần.
+- `promo/` ảnh bìa và ảnh chụp cho trang itch.io.
 - `art/` ảnh nhân vật vẽ mới, đặt tên theo `NHAN_VAT.md`, rồi chạy `npm run assets who`. Ảnh ở đây được ưu tiên hơn ảnh tô lại từ game gốc.
