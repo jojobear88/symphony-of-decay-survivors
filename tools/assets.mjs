@@ -74,13 +74,14 @@ async function recolor(file, fn) {
 const RIGHT = new Set(['cc', 'guard', 'soldier', 'mm', 'ha', 'td', 'hk', 'ch', 'qn', 'vy', 'banh'])
 const drawn = fs.existsSync(ART) ? Object.fromEntries(fs.readdirSync(ART).filter(f => /\.(png|webp)$/i.test(f)).map(f => [f.replace(/\.\w+$/, '').toLowerCase(), ART + f])) : {}
 const box = async b => { const { info } = await sharp(b).trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 8 }).toBuffer({ resolveWithObject: true }); return { x: -info.trimOffsetLeft, y: -info.trimOffsetTop, w: info.width, h: info.height } }
-// Chiều cao của ảnh mới trong khung cao 400 (Thái 311, Phi 314, Linh 374, Trí Ba 378)
-const TALL = { mm: 352, td: 308, hk: 345, ch: 264, sa: 230, ha: 372, qn: 322, dh: 388, vy: 368, sec: 376, sen: 372, mai: 340, na: 206, vinh: 318, pat: 320, stu: 318, banh: 368, npc_guard: 376, npc_mob: 348, npc_soldier: 376 }
+// Chiều cao của ảnh "normal" trong khung cao 400; trạng thái khác giữ cùng tỉ lệ, nên cụp tai không làm người to ra
+const TALL = { az: 311, lp: 314, fl: 374, cc: 379, zb: 378, mm: 352, td: 308, hk: 345, ch: 264, sa: 230, ha: 372, qn: 322, dh: 388, vy: 368, sec: 376, sen: 372, mai: 340, na: 206, vinh: 318, pat: 320, stu: 318, banh: 368, npc_guard: 376, npc_mob: 348, npc_soldier: 376 }
 const CW = 922, CH = 1640
 /** Đặt ảnh mới vào khung chung: đúng chiều cao, hai bàn chân ở giữa (đuôi dài không làm lệch), nên ảnh gốc to nhỏ thế nào cũng được. */
 async function fit(file, name) {
   const st = await sharp(file).ensureAlpha().stats(); if (st.isOpaque || st.channels[3].min > 8) throw new Error(file + ': ảnh chưa tách nền')
-  const src = await sharp(file).ensureAlpha().png().toBuffer(), a = await box(src), h = Math.round(TALL[name.startsWith('npc_') ? name : name.split('_')[0]] / 400 * CH)
+  const src = await sharp(file).ensureAlpha().png().toBuffer(), a = await box(src), id = name.startsWith('npc_') ? name : name.split('_')[0]
+  const base = drawn[id + '_normal'], h = Math.round(TALL[id] / 400 * CH * (base ? a.h / (await box(base)).h : 1))
   const { data, info } = await sharp(src).extract({ left: a.x, top: a.y, width: a.w, height: a.h }).resize({ height: h }).png().toBuffer({ resolveWithObject: true })
   const low = await box(await sharp(data).extract({ left: 0, top: Math.floor(h * .94), width: info.width, height: h - Math.floor(h * .94) }).png().toBuffer())
   const left = Math.max(0, Math.min(CW - info.width, Math.round(CW / 2 - low.x - low.w / 2)))

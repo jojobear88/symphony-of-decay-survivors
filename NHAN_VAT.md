@@ -1,10 +1,10 @@
 # Danh sách nhân vật và sprite
 
-> **Đã đủ 41 ảnh** (38 ảnh trong danh sách và 3 loại địch ở mục 5), nằm trong `survivors/art/`. Muốn thay ảnh nào, bỏ ảnh mới cùng tên vào đó rồi chạy `npm run assets who`. Chiều cao từng người chỉnh ở bảng `TALL` trong `tools/assets.mjs`.
+> **Đã đủ 64 ảnh** (38 ảnh trong danh sách, 3 loại địch ở mục 5 và 23 ảnh mới của 5 nhân vật cũ), nằm trong `survivors/art/`. Muốn thay ảnh nào, bỏ ảnh mới cùng tên vào đó rồi chạy `npm run assets who`. Chiều cao từng người chỉnh ở bảng `TALL` trong `tools/assets.mjs`.
 
 Cần **38 ảnh** cho 17 nhân vật. Không phải làm hết một lần: chỉ cần ảnh `normal` của mỗi người (**17 ảnh**) là hết trùng mặt. Trạng thái nào chưa có, trò chơi tạm dùng ảnh `normal` mới của người đó.
 
-An Thái, Lê Phi, Phương Linh, Chu Cường và Trí Ba đã có đủ hình riêng từ bản gốc, không cần vẽ lại.
+An Thái, Lê Phi, Phương Linh, Chu Cường và Trí Ba cũng đã có ảnh mới cùng phong cách; mô tả ở `MO_TA_5_NHAN_VAT_CU.md`.
 
 ## 1. Quy cách ảnh
 
